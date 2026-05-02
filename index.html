@@ -1,0 +1,872 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--bg4:#21262d;
+  --border:#30363d;--border2:#444c56;
+  --txt:#e6edf3;--txt2:#8b949e;--txt3:#6e7681;
+  --card-bg:#161b22;--card-hover:#1c2128;--input-bg:#1c2128;
+  --blue:#2f81f7;--blue2:#1f6feb;--blue-g:rgba(47,129,247,0.15);
+  --green:#3fb950;--green2:#238636;--green-g:rgba(63,185,80,0.12);
+  --amber:#d29922;--amber-g:rgba(210,153,34,0.12);
+  --red:#f85149;--red-g:rgba(248,81,73,0.12);
+  --purple:#8957e5;--purple-g:rgba(137,87,229,0.12);
+  --orange:#f0883e;--orange-g:rgba(240,136,62,0.12);
+  --sb-bg:#161b22;--sb-txt:#8b949e;--sb-on-bg:rgba(47,129,247,0.15);--sb-on-txt:#2f81f7;--sb-on-bd:rgba(47,129,247,0.25);
+  --topbar:#161b22;--chart-grid:#21262d;--chart-tick:#6e7681;
+}
+[data-theme="light"]{
+  --bg:#f6f8fa;--bg2:#ffffff;--bg3:#f6f8fa;--bg4:#eaeef2;
+  --border:#d0d7de;--border2:#8c959f;
+  --txt:#1f2328;--txt2:#57606a;--txt3:#8c959f;
+  --card-bg:#ffffff;--card-hover:#f6f8fa;--input-bg:#f6f8fa;
+  --blue:#0969da;--blue2:#0550ae;--blue-g:rgba(9,105,218,0.1);
+  --green:#1a7f37;--green2:#116329;--green-g:rgba(26,127,55,0.1);
+  --amber:#9a6700;--amber-g:rgba(154,103,0,0.1);
+  --red:#cf222e;--red-g:rgba(207,34,46,0.1);
+  --purple:#6639ba;--purple-g:rgba(102,57,186,0.1);
+  --orange:#bc4c00;--orange-g:rgba(188,76,0,0.1);
+  --sb-bg:#ffffff;--sb-txt:#57606a;--sb-on-bg:rgba(9,105,218,0.08);--sb-on-txt:#0969da;--sb-on-bd:rgba(9,105,218,0.2);
+  --topbar:#ffffff;--chart-grid:#eaeef2;--chart-tick:#8c959f;
+}
+
+.theme-toggle{display:flex;align-items:center;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px;gap:2px;}
+.th-btn{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:16px;font-size:11px;font-weight:500;color:var(--txt3);cursor:pointer;border:none;background:transparent;font-family:'Inter',sans-serif;transition:all 0.15s;}
+.th-btn.on{background:var(--card-bg);color:var(--txt);border:1px solid var(--border);}
+.th-btn svg{width:12px;height:12px;fill:currentColor;}
+
+#root{display:flex;height:760px;background:var(--bg);font-family:'Inter',sans-serif;color:var(--txt);overflow:hidden;transition:background 0.2s;}
+
+#sb{width:220px;min-width:220px;background:var(--sb-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:background 0.2s;}
+.sb-top{padding:14px 14px 12px;border-bottom:1px solid var(--border);}
+.sb-brand{display:flex;align-items:center;gap:10px;}
+.sb-icon{width:34px;height:34px;background:linear-gradient(135deg,#2f81f7,#8957e5);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-icon svg{width:17px;height:17px;fill:#fff;}
+.sb-name{font-size:12px;font-weight:700;color:var(--txt);line-height:1.3;}
+.sb-sub{font-size:9px;color:var(--txt3);line-height:1.4;margin-top:1px;}
+.sb-by{font-size:9px;color:var(--blue);margin-top:2px;font-weight:500;}
+
+.sb-nav{flex:1;padding:8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
+.sb-sec{font-size:10px;color:var(--txt3);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:8px 8px 3px;}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:6px;cursor:pointer;color:var(--sb-txt);font-size:12px;font-weight:500;transition:all 0.12s;border:1px solid transparent;}
+.ni:hover{background:var(--bg3);color:var(--txt);}
+.ni.on{background:var(--sb-on-bg);color:var(--sb-on-txt);border-color:var(--sb-on-bd);}
+.ni svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
+.ni-b{margin-left:auto;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;}
+.ni-b-g{background:var(--green-g);color:var(--green);}
+.ni-b-o{background:var(--orange-g);color:var(--orange);}
+
+.sb-foot{padding:10px 12px;border-top:1px solid var(--border);}
+.sb-foot-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 11px;}
+.sb-foot-t{font-size:11px;font-weight:600;color:var(--txt2);margin-bottom:3px;}
+.sb-foot-s{font-size:9px;color:var(--txt3);line-height:1.5;}
+.sb-tip{font-size:9px;color:var(--blue);margin-top:3px;}
+
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.topbar{background:var(--topbar);border-bottom:1px solid var(--border);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:48px;flex-shrink:0;transition:background 0.2s;}
+.tb-l{display:flex;align-items:center;gap:8px;}
+.tb-title{font-size:14px;font-weight:600;color:var(--txt);}
+.tb-sep{color:var(--txt3);}
+.tb-sub{font-size:12px;color:var(--txt3);}
+.tb-r{display:flex;align-items:center;gap:7px;}
+.pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid;}
+.pill-g{background:var(--green-g);color:var(--green);border-color:rgba(63,185,80,0.3);}
+.pill-b{background:var(--blue-g);color:var(--blue);border-color:rgba(47,129,247,0.3);}
+.pill-o{background:var(--orange-g);color:var(--orange);border-color:rgba(240,136,62,0.3);}
+
+.pg{display:none;flex:1;overflow-y:auto;padding:14px 18px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+.pg.on{display:block;}
+.pg::-webkit-scrollbar{width:4px;}
+.pg::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px;}
+.mc{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:13px 14px;position:relative;overflow:hidden;transition:background 0.2s,border-color 0.15s;}
+.mc:hover{border-color:var(--border2);}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--mc-line,var(--blue));}
+.mc-icon{width:27px;height:27px;border-radius:7px;background:var(--mc-g,var(--blue-g));display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.mc-icon svg{width:13px;height:13px;fill:var(--mc-c,var(--blue));}
+.mc-val{font-size:23px;font-weight:600;color:var(--txt);font-family:'JetBrains Mono',monospace;letter-spacing:-0.02em;}
+.mc-lbl{font-size:11px;color:var(--txt2);margin-top:2px;font-weight:500;}
+.mc-sub{font-size:10px;color:var(--txt3);margin-top:2px;}
+
+.fstrip{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:12px;transition:background 0.2s;}
+.fstrip-title{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+.frow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.plbl{font-size:10px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+
+select,input[type=text],input[type=email],input[type=number],input[type=date]{font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--input-bg);color:var(--txt);font-family:'Inter',sans-serif;outline:none;transition:border-color 0.15s;}
+select:focus,input:focus{border-color:var(--blue);}
+select option{background:var(--input-bg);color:var(--txt);}
+
+.yr-row{display:flex;gap:5px;flex-wrap:wrap;}
+.yr-btn{padding:5px 12px;font-size:11px;font-weight:500;border:1px solid var(--border);border-radius:6px;background:var(--bg3);color:var(--txt2);cursor:pointer;transition:all 0.12s;font-family:'Inter',sans-serif;}
+.yr-btn:hover{border-color:var(--border2);color:var(--txt);}
+.yr-btn.on{background:var(--blue-g);border-color:var(--blue);color:var(--blue);font-weight:600;}
+.mo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:5px;}
+.mo-btn{padding:5px 3px;font-size:11px;font-weight:500;border:1px solid var(--border);border-radius:5px;background:var(--bg3);color:var(--txt2);cursor:pointer;text-align:center;transition:all 0.12s;font-family:'Inter',sans-serif;}
+.mo-btn:hover{border-color:var(--border2);color:var(--txt);}
+.mo-btn.on{background:var(--blue-g);border-color:var(--blue);color:var(--blue);font-weight:600;}
+.mo-btn.dis{opacity:0.3;pointer-events:none;}
+
+.btn{font-size:11px;font-weight:500;padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--txt2);cursor:pointer;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:5px;transition:all 0.12s;white-space:nowrap;}
+.btn:hover{border-color:var(--border2);color:var(--txt);}
+.btn.pr{background:var(--blue2);color:#fff;border-color:var(--blue2);}
+.btn.pr:hover{background:var(--blue);}
+.btn.gr{background:var(--green2);color:#fff;border-color:var(--green2);}
+.btn.or{background:var(--orange);color:#fff;border-color:var(--orange);}
+.btn.sm{padding:3px 8px;font-size:10px;}
+.btn.del{background:var(--red-g);color:var(--red);border-color:rgba(248,81,73,0.3);}
+.btn svg{width:12px;height:12px;fill:currentColor;}
+
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:background 0.2s;}
+.card-hd{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-hd-l{display:flex;align-items:center;gap:8px;}
+.card-hd-icon{width:22px;height:22px;border-radius:5px;background:var(--bg3);display:flex;align-items:center;justify-content:center;}
+.card-hd-icon svg{width:12px;height:12px;fill:var(--txt2);}
+.card-hd-t{font-size:12px;font-weight:600;color:var(--txt);}
+.card-hd-s{font-size:11px;color:var(--txt3);}
+
+table{width:100%;border-collapse:collapse;}
+th{font-size:10px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:0.05em;padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);text-align:left;}
+td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px;color:var(--txt2);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--card-hover);color:var(--txt);}
+
+.eq-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;border:1px solid;letter-spacing:0.02em;}
+[data-theme="dark"] .eq-ILS{background:rgba(47,129,247,0.1);color:#79b8ff;border-color:rgba(47,129,247,0.3);}
+[data-theme="dark"] .eq-DVOR{background:rgba(63,185,80,0.1);color:#56d364;border-color:rgba(63,185,80,0.3);}
+[data-theme="dark"] .eq-HPDME{background:rgba(210,153,34,0.1);color:#e3b341;border-color:rgba(210,153,34,0.3);}
+[data-theme="dark"] .eq-LPDME{background:rgba(137,87,229,0.1);color:#bc8cff;border-color:rgba(137,87,229,0.3);}
+[data-theme="dark"] .eq-NDB{background:rgba(248,81,73,0.1);color:#ff7b72;border-color:rgba(248,81,73,0.3);}
+[data-theme="dark"] .eq-VHF{background:rgba(57,211,83,0.1);color:#2dba4e;border-color:rgba(57,211,83,0.2);}
+[data-theme="light"] .eq-ILS{background:#dbeafe;color:#1e40af;border-color:#bfdbfe;}
+[data-theme="light"] .eq-DVOR{background:#dcfce7;color:#166534;border-color:#bbf7d0;}
+[data-theme="light"] .eq-HPDME{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+[data-theme="light"] .eq-LPDME{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe;}
+[data-theme="light"] .eq-NDB{background:#fee2e2;color:#991b1b;border-color:#fecaca;}
+[data-theme="light"] .eq-VHF{background:#ccfbf1;color:#134e4a;border-color:#99f6e4;}
+
+.wk-tag{display:inline-flex;font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;border:1px solid;}
+[data-theme="dark"] .wk-PI{background:rgba(47,129,247,0.08);color:#79b8ff;border-color:rgba(47,129,247,0.25);}
+[data-theme="dark"] .wk-OP{background:rgba(63,185,80,0.08);color:#56d364;border-color:rgba(63,185,80,0.25);}
+[data-theme="dark"] .wk-CA{background:rgba(210,153,34,0.08);color:#e3b341;border-color:rgba(210,153,34,0.25);}
+[data-theme="light"] .wk-PI{background:#dbeafe;color:#1e40af;border-color:#bfdbfe;}
+[data-theme="light"] .wk-OP{background:#dcfce7;color:#166534;border-color:#bbf7d0;}
+[data-theme="light"] .wk-CA{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+
+/* LEAVE/TRAINING TAGS */
+.lt-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;border:1px solid;white-space:nowrap;}
+.lt-leave{background:var(--red-g);color:var(--red);border-color:rgba(248,81,73,0.3);}
+.lt-train{background:var(--orange-g);color:var(--orange);border-color:rgba(240,136,62,0.3);}
+
+.ldot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;}
+.ldot-on{background:var(--green);}
+.ldot-off{background:var(--txt3);}
+
+.chip{display:inline-flex;align-items:center;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2px 7px;font-size:10px;color:var(--txt2);margin:1px;}
+.av{width:18px;height:18px;border-radius:50%;background:var(--blue-g);border:1px solid var(--blue);color:var(--blue);font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.gr-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px;}
+.cw{position:relative;width:100%;height:195px;}
+.lgd{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 0;}
+.lgd-i{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--txt3);}
+.lgd-sq{width:8px;height:8px;border-radius:2px;}
+
+.sbb{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;}
+.sbb-a{background:var(--green-g);color:var(--green);}
+.sbb-i{background:var(--bg3);color:var(--txt3);}
+
+/* MODAL */
+.mwrap{display:none;position:absolute;inset:0;z-index:50;background:rgba(1,4,9,0.72);align-items:flex-start;justify-content:center;padding:20px 0;}
+[data-theme="light"] .mwrap{background:rgba(31,35,40,0.5);}
+.mwrap.open{display:flex;}
+.modal{background:var(--card-bg);border:1px solid var(--border2);border-radius:14px;width:530px;max-width:96%;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;transition:background 0.2s;}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);}
+.mhd{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg3);}
+.mhd-icon{width:32px;height:32px;background:var(--blue-g);border:1px solid var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mhd-icon svg{width:15px;height:15px;fill:var(--blue);}
+.mhd h2{font-size:14px;font-weight:600;color:var(--txt);flex:1;}
+.mhd-x{width:26px;height:26px;border:1px solid var(--border);border-radius:5px;background:var(--bg4);cursor:pointer;color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all 0.12s;}
+.mhd-x:hover{border-color:var(--red);color:var(--red);background:var(--red-g);}
+.msec{padding:13px 18px 2px;}
+.msec-t{font-size:9px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:3px;margin-bottom:9px;}
+.fg label{font-size:10px;font-weight:600;color:var(--txt2);}
+.fg .hint{font-size:9px;color:var(--txt3);margin-top:2px;line-height:1.4;}
+.fg input,.fg select,.fg textarea{width:100%;}
+.fg input[readonly]{background:var(--bg);color:var(--txt3);}
+.emp-list{border:1px solid var(--border);border-radius:8px;overflow:hidden;max-height:148px;overflow-y:auto;background:var(--bg3);}
+.emp-row{display:flex;align-items:center;gap:9px;padding:7px 11px;cursor:pointer;border-bottom:1px solid var(--border);transition:background 0.1s;}
+.emp-row:last-child{border-bottom:none;}
+.emp-row:hover{background:var(--card-hover);}
+.emp-row input[type=checkbox]{accent-color:var(--blue);cursor:pointer;width:13px;height:13px;}
+.emp-row-n{font-size:11px;font-weight:500;color:var(--txt);}
+.emp-row-s{font-size:9px;color:var(--txt3);}
+/* conflict row highlight */
+.emp-row.conflict{background:var(--red-g);}
+.emp-row.conflict .emp-row-n{color:var(--red);}
+.mft{padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg3);}
+.mft-hint{font-size:10px;color:var(--txt3);}
+
+.hb{background:var(--card-bg);border:1px solid var(--blue);border-left:3px solid var(--blue);border-radius:8px;padding:10px 13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;}
+.hb svg{width:14px;height:14px;fill:var(--blue);flex-shrink:0;margin-top:1px;}
+.hb-t{font-size:11px;font-weight:600;color:var(--blue);margin-bottom:2px;}
+.hb-s{font-size:11px;color:var(--txt3);line-height:1.55;}
+.hb-x{margin-left:auto;background:none;border:none;color:var(--txt3);cursor:pointer;font-size:15px;}
+
+/* LEAVE PANEL */
+.leave-panel{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+.lp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.lp-title{font-size:12px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:7px;}
+.lp-title-icon{width:22px;height:22px;border-radius:5px;background:var(--orange-g);display:flex;align-items:center;justify-content:center;}
+.lp-title-icon svg{width:12px;height:12px;fill:var(--orange);}
+.lp-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px;}
+.lp-av{width:28px;height:28px;border-radius:50%;background:var(--blue-g);border:1px solid var(--blue);color:var(--blue);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lp-name{font-size:12px;font-weight:500;color:var(--txt);}
+.lp-desig{font-size:10px;color:var(--txt3);}
+.lp-dates{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--txt3);margin-left:auto;text-align:right;}
+.lp-empty{font-size:12px;color:var(--txt3);text-align:center;padding:16px;}
+
+/* CONFLICT ALERT */
+.conflict-alert{background:var(--red-g);border:1px solid var(--red);border-radius:8px;padding:8px 12px;margin:6px 0;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--red);}
+.conflict-alert svg{width:14px;height:14px;fill:var(--red);flex-shrink:0;}
+
+.anl-bar-bg{background:var(--bg3);border-radius:4px;height:5px;overflow:hidden;margin-top:4px;}
+.anl-bar{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--purple));}
+.anl-emp-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--border);}
+.anl-emp-row:last-child{border-bottom:none;}
+.anl-av{width:36px;height:36px;border-radius:50%;background:var(--blue-g);border:1px solid var(--blue);color:var(--blue);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;}
+
+.toast{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border2);color:var(--txt);padding:7px 15px;border-radius:8px;font-size:12px;font-weight:500;z-index:300;display:none;white-space:nowrap;}
+.toast.show{display:block;}
+.tdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;}
+</style>
+
+<h2 class="sr-only">RCDU(CNS) Tour Manager — manage equipment tours, employees with leave/training tracking, by Ayush Kaushik.</h2>
+
+<div id="root" data-theme="dark">
+
+<!-- SIDEBAR -->
+<div id="sb">
+  <div class="sb-top">
+    <div class="sb-brand">
+      <div class="sb-icon"><svg viewBox="0 0 16 16"><path d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5Z" fill="none" stroke="white" stroke-width="1.5"/><circle cx="8" cy="8" r="2.2" fill="white"/></svg></div>
+      <div>
+        <div class="sb-name">RCDU(CNS)<br>Tour Manager</div>
+        <div class="sb-sub">Navigation &amp; Calibration Ops</div>
+        <div class="sb-by">By: Ayush Kaushik, AM(CNS), RCDU</div>
+      </div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-sec">Menu</div>
+    <div class="ni on" onclick="nav('db')"><svg viewBox="0 0 14 14"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="8" y="1" width="5" height="5" rx="1"/><rect x="1" y="8" width="5" height="5" rx="1"/><rect x="8" y="8" width="5" height="5" rx="1"/></svg>Dashboard<span class="ni-b ni-b-g" id="li-badge">0 live</span></div>
+    <div class="ni" onclick="nav('emp')"><svg viewBox="0 0 14 14"><circle cx="7" cy="4.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 13c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Employees</div>
+    <div class="ni" onclick="nav('leave')"><svg viewBox="0 0 14 14"><rect x="1" y="2.5" width="12" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 2.5V1M9.5 2.5V1M1 6h12" stroke="currentColor" stroke-width="1.3"/><path d="M4 9l1.5 1.5L10 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Leave &amp; Training<span class="ni-b ni-b-o" id="lt-badge">0</span></div>
+    <div class="ni" onclick="nav('tours')"><svg viewBox="0 0 14 14"><rect x="1" y="2.5" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 2.5v-1.5M9.5 2.5v-1.5M1 6h12" stroke="currentColor" stroke-width="1.3"/></svg>Equipment tours</div>
+    <div class="ni" onclick="nav('anl')"><svg viewBox="0 0 14 14"><polyline points="1,12 4,8 7,10 10,4 13,6 13,2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Analytics</div>
+    <div class="sb-sec" style="margin-top:6px;">Equipment legend</div>
+    <div style="padding:4px 8px;display:flex;flex-wrap:wrap;gap:4px;">
+      <span class="eq-tag eq-ILS">ILS</span><span class="eq-tag eq-DVOR">DVOR</span><span class="eq-tag eq-HPDME">HPDME</span><span class="eq-tag eq-LPDME">LPDME</span><span class="eq-tag eq-NDB">NDB</span><span class="eq-tag eq-VHF">VHF</span>
+    </div>
+    <div style="font-size:9px;color:var(--txt3);padding:4px 8px;line-height:1.6;">ILS=Landing · DVOR=Doppler VOR · DME=Distance · NDB=Beacon · VHF=Radio</div>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-foot-box">
+      <div class="sb-foot-t">Note</div>
+      <div class="sb-foot-s">Google Sheets sync planned as final integration step.</div>
+      <div class="sb-tip">Coming soon</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="position:relative;">
+  <div class="topbar">
+    <div class="tb-l">
+      <span class="tb-title" id="ptitle">Dashboard</span>
+      <span class="tb-sep">›</span>
+      <span class="tb-sub" id="psub">Overview</span>
+    </div>
+    <div class="tb-r">
+      <span class="pill pill-g" id="live-badge">— live</span>
+      <span class="pill pill-o" id="lt-top-badge" style="display:none;"></span>
+      <span class="pill pill-b" id="top-badge">—</span>
+      <div class="theme-toggle">
+        <button class="th-btn on" id="btn-dark" onclick="setTheme('dark')"><svg viewBox="0 0 14 14"><path d="M11.3 8.1A4.5 4.5 0 0 1 5.9 2.7a.5.5 0 0 0-.6-.6A5.5 5.5 0 1 0 11.9 8.7a.5.5 0 0 0-.6-.6Z"/></svg>Dark</button>
+        <button class="th-btn" id="btn-light" onclick="setTheme('light')"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.5"/><path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M3.2 3.2l1.1 1.1M9.7 9.7l1.1 1.1M3.2 10.8l1.1-1.1M9.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Light</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="pg on" id="pg-db">
+    <div class="hb" id="hb-db"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v4M7 4.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><div><div class="hb-t">Dashboard — how to use</div><div class="hb-s">Pick a <strong style="color:var(--txt2);">year</strong> then optionally a <strong style="color:var(--txt2);">month</strong> to filter both charts. The live/recent table shows tours active today (green) or completed within 30 days. Use the <strong style="color:var(--orange);">Leave &amp; Training</strong> button or left menu to see who is unavailable.</div></div><button class="hb-x" onclick="this.closest('.hb').style.display='none'">×</button></div>
+
+    <div class="mrow" id="db-metrics"></div>
+
+    <!-- LEAVE SUMMARY ON DASHBOARD -->
+    <div style="display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;">
+      <div style="flex:1;">
+        <div class="fstrip">
+          <div class="fstrip-title">Filter charts by time period</div>
+          <div class="plbl">Year — click to select</div>
+          <div class="yr-row" id="yr-grid"></div>
+          <div style="margin-top:9px;">
+            <div class="plbl" id="mo-lbl">Month — select a year first</div>
+            <div class="mo-grid" id="mo-grid"></div>
+          </div>
+        </div>
+      </div>
+      <div style="width:240px;flex-shrink:0;">
+        <div class="leave-panel">
+          <div class="lp-header">
+            <div class="lp-title">
+              <div class="lp-title-icon"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 2V1M8.5 2V1M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 7.5l1.2 1.2L8.5 6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div>
+              Leave &amp; Training Today
+            </div>
+            <button class="btn sm or" onclick="nav('leave')">View all</button>
+          </div>
+          <div id="lt-today-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gr-2">
+      <div class="card" style="margin-bottom:0;"><div class="card-hd"><div class="card-hd-l"><div class="card-hd-icon"><svg viewBox="0 0 12 12"><rect x="1" y="4" width="2" height="7"/><rect x="5" y="2" width="2" height="9"/><rect x="9" y="5" width="2" height="6"/></svg></div><span class="card-hd-t">Tours by equipment type</span></div><span class="card-hd-s" id="eq-per">All time</span></div><div class="lgd" id="eq-lgd"></div><div style="padding:8px 14px 12px;"><div class="cw"><canvas id="eq-chart" role="img" aria-label="Bar chart tours by equipment type">Equipment counts.</canvas></div></div></div>
+      <div class="card" style="margin-bottom:0;"><div class="card-hd"><div class="card-hd-l"><div class="card-hd-icon"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div><span class="card-hd-t">Work type distribution</span></div><span class="card-hd-s" id="wk-per">All time</span></div><div class="lgd" id="wk-lgd"></div><div style="padding:8px 14px 12px;"><div class="cw"><canvas id="wk-chart" role="img" aria-label="Donut work type">Work types.</canvas></div></div></div>
+    </div>
+
+    <div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-hd-icon"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg></div><span class="card-hd-t">Live &amp; recent tours</span></div><span class="card-hd-s">Green = active today · grey = done within 30 days</span></div>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Status</th><th>Station</th><th>Dates</th><th>Days</th><th>Equipment</th><th>Work type</th><th>Region</th><th>Team</th></tr></thead><tbody id="live-tbl"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEES -->
+  <div class="pg" id="pg-emp">
+    <div class="hb" id="hb-emp"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v4M7 4.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><div><div class="hb-t">Managing employees</div><div class="hb-s">Add individually or bulk-import via CSV. Designations: Sr. Assistant, JE, AM, Manager, Sr. Manager, AGM, DGM, Jt. GM, GM. Export CSV opens in Excel.</div></div><button class="hb-x" onclick="this.closest('.hb').style.display='none'">×</button></div>
+    <div class="fstrip"><div class="frow">
+      <input type="text" id="emp-q" placeholder="Search name, emp no, designation..." style="flex:1;min-width:150px;" oninput="renderEmp()">
+      <select id="emp-d" onchange="renderEmp()"><option value="">All designations</option><option>Sr. Assistant</option><option>JE</option><option>AM</option><option>Manager</option><option>Sr. Manager</option><option>AGM</option><option>DGM</option><option>Jt. GM</option><option>GM</option></select>
+      <button class="btn pr" onclick="openEmpM()"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>Add employee</button>
+      <label style="cursor:pointer;"><input type="file" accept=".csv" style="display:none;" onchange="csvUp(event)"><span class="btn">Upload CSV</span></label>
+      <button class="btn gr" onclick="xCSV('emp')">Export CSV</button>
+    </div></div>
+    <div class="card"><div style="overflow-x:auto;"><table><thead><tr><th>Emp no</th><th>Name</th><th>Designation</th><th>Contact</th><th>Email</th><th>Basic pay</th><th>Status</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="emp-tbl"></tbody></table></div></div>
+  </div>
+
+  <!-- LEAVE & TRAINING PAGE -->
+  <div class="pg" id="pg-leave">
+    <div class="hb"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v4M7 4.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><div><div class="hb-t">Leave &amp; Training register</div><div class="hb-s">Add leave or training periods for any employee. These will show on the dashboard and flag a <span style="color:var(--red);font-weight:600;">conflict warning</span> if the employee is assigned to a tour during their leave/training period.</div></div><button class="hb-x" onclick="this.closest('.hb').style.display='none'">×</button></div>
+
+    <div class="fstrip"><div class="frow">
+      <input type="text" id="lt-q" placeholder="Search by employee name..." style="flex:1;min-width:150px;" oninput="renderLeave()">
+      <select id="lt-type" onchange="renderLeave()"><option value="">All types</option><option>Leave</option><option>Training</option></select>
+      <select id="lt-status" onchange="renderLeave()"><option value="">All periods</option><option value="active">Active now</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select>
+      <button class="btn or" onclick="openLTM()"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>Add leave / training</button>
+    </div></div>
+
+    <div class="card"><div style="overflow-x:auto;"><table>
+      <thead><tr><th>Employee</th><th>Designation</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason / location</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="lt-tbl"></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- TOURS -->
+  <div class="pg" id="pg-tours">
+    <div class="hb" id="hb-tours"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v4M7 4.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><div><div class="hb-t">Equipment tours</div><div class="hb-s">Each tour = one station visit. Set start &amp; end dates — duration auto-calculated. Multiple employees per tour. A <span style="color:var(--red);font-weight:600;">⚠ conflict flag</span> appears if any selected employee is on leave or training during that period.</div></div><button class="hb-x" onclick="this.closest('.hb').style.display='none'">×</button></div>
+    <div class="fstrip"><div class="frow" style="flex-wrap:wrap;">
+      <input type="text" id="tour-q" placeholder="Search station / region..." style="flex:1;min-width:120px;" oninput="renderTours()">
+      <select id="f-eq" onchange="renderTours()"><option value="">All equipment</option><option>ILS</option><option>DVOR</option><option>HPDME</option><option>LPDME</option><option>NDB</option><option>VHF</option></select>
+      <select id="f-wk" onchange="renderTours()"><option value="">All work types</option><option>Physical Installation</option><option>Optimization</option><option>Calibration</option></select>
+      <select id="f-rg" onchange="renderTours()"><option value="">All regions</option></select>
+      <select id="f-yr2" onchange="renderTours()"><option value="">All years</option></select>
+      <select id="f-mo2" onchange="renderTours()"><option value="">All months</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+      <button class="btn pr" onclick="openTourM()"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>Add tour</button>
+      <button class="btn gr" onclick="xCSV('tours')">Export CSV</button>
+    </div></div>
+    <div class="card"><div style="overflow-x:auto;"><table><thead><tr><th>Station</th><th>Region</th><th>Start</th><th>End</th><th>Days</th><th>Equipment</th><th>Work type</th><th>Team</th><th>Conflicts</th><th>Actions</th></tr></thead><tbody id="tour-tbl"></tbody></table></div></div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="pg" id="pg-anl">
+    <div class="hb"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.5v4M7 4.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><div><div class="hb-t">Analytics &amp; reports</div><div class="hb-s">Filter by year, month, employee, or equipment. Heatmap shows tour count per equipment × work type. Employee cards show tours, field days, and equipment handled.</div></div><button class="hb-x" onclick="this.closest('.hb').style.display='none'">×</button></div>
+    <div class="fstrip"><div class="frow">
+      <span style="font-size:11px;color:var(--txt3);">Year</span><select id="a-yr" onchange="renderAnl()"><option value="">All years</option></select>
+      <span style="font-size:11px;color:var(--txt3);">Month</span>
+      <select id="a-mo" onchange="renderAnl()"><option value="">All months</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+      <span style="font-size:11px;color:var(--txt3);">Employee</span><select id="a-emp" onchange="renderAnl()"><option value="">All</option></select>
+      <span style="font-size:11px;color:var(--txt3);">Equipment</span><select id="a-eq" onchange="renderAnl()"><option value="">All</option><option>ILS</option><option>DVOR</option><option>HPDME</option><option>LPDME</option><option>NDB</option><option>VHF</option></select>
+    </div></div>
+    <div class="mrow" id="a-metrics"></div>
+    <div class="gr-2">
+      <div class="card" style="margin-bottom:0;"><div class="card-hd"><div class="card-hd-l"><span class="card-hd-t">Monthly tour trend</span></div></div><div style="padding:10px 14px 12px;"><div class="cw" style="height:180px;"><canvas id="trend-chart" role="img" aria-label="Line chart">Trend.</canvas></div></div></div>
+      <div class="card" style="margin-bottom:0;"><div class="card-hd"><div class="card-hd-l"><span class="card-hd-t">Tours by region</span></div></div><div style="padding:10px 14px 12px;"><div class="cw" style="height:180px;"><canvas id="reg-chart" role="img" aria-label="Horizontal bar">Regions.</canvas></div></div></div>
+    </div>
+    <div class="card"><div class="card-hd"><div class="card-hd-l"><span class="card-hd-t">Equipment × work type heatmap</span></div><span class="card-hd-s">Darker = more tours</span></div><div style="padding:12px 15px;overflow-x:auto;" id="heatmap"></div></div>
+    <div class="card"><div class="card-hd"><div class="card-hd-l"><span class="card-hd-t">Employee breakdown</span></div></div><div style="padding:10px 15px;" id="emp-anl"></div></div>
+  </div>
+
+  <!-- EMP MODAL -->
+  <div class="mwrap" id="m-emp"><div class="modal">
+    <div class="mhd"><div class="mhd-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="3.5" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 15c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5" stroke="currentColor" stroke-width="1.4"/></svg></div><h2 id="em-t">Add employee</h2><button class="mhd-x" onclick="closeM('m-emp')">×</button></div>
+    <div class="msec"><div class="msec-t">Personal info</div>
+      <div class="fg2"><div class="fg"><label>Full name *</label><input id="fn" placeholder="e.g. Amar Kumar"><div class="hint">First and last name</div></div><div class="fg"><label>Employee number *</label><input id="fno" placeholder="e.g. EMP-1001"><div class="hint">Unique HR identifier</div></div></div>
+      <div class="fg2"><div class="fg"><label>Contact</label><input id="fc" placeholder="+91 98765 43210"></div><div class="fg"><label>Email</label><input id="fe" type="email" placeholder="name@aai.aero"></div></div>
+    </div>
+    <div class="msec"><div class="msec-t">Job details</div>
+      <div class="fg2">
+        <div class="fg"><label>Designation</label><select id="fd"><option>Sr. Assistant</option><option>JE</option><option>AM</option><option>Manager</option><option>Sr. Manager</option><option>AGM</option><option>DGM</option><option>Jt. GM</option><option>GM</option></select></div>
+        <div class="fg"><label>Basic pay (₹/month)</label><input id="fp" type="number" placeholder="45000"></div>
+      </div>
+      <div class="fg"><label>Status</label><select id="fs"><option>Active</option><option>Inactive</option></select><div class="hint">Active = currently employed and deployable on tours</div></div>
+    </div>
+    <div class="mft"><span class="mft-hint">* Required fields</span><div style="display:flex;gap:8px;"><button class="btn" onclick="closeM('m-emp')">Cancel</button><button class="btn pr" onclick="saveEmp()">Save employee</button></div></div>
+  </div></div>
+
+  <!-- LEAVE/TRAINING MODAL -->
+  <div class="mwrap" id="m-lt"><div class="modal">
+    <div class="mhd"><div class="mhd-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 3V1M11 3V1M2 7h12" stroke="currentColor" stroke-width="1.4"/><path d="M5 10l2 2 4-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><h2 id="lt-m-t">Add leave / training</h2><button class="mhd-x" onclick="closeM('m-lt')">×</button></div>
+    <div class="msec"><div class="msec-t">Details</div>
+      <div class="fg"><label>Employee *</label><select id="lt-emp"></select><div class="hint">Select the employee going on leave or training</div></div>
+      <div class="fg2">
+        <div class="fg"><label>Type *</label><select id="lt-typ"><option>Leave</option><option>Training</option></select><div class="hint">Leave = personal / medical / earned leave &nbsp;·&nbsp; Training = official deputation or course</div></div>
+        <div class="fg"><label>Reason / location</label><input id="lt-rsn" placeholder="e.g. Earned leave / Training at Hyderabad"></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label>From date *</label><input id="lt-d1" type="date" onchange="calcLTDur()"><div class="hint">First day of leave/training</div></div>
+        <div class="fg"><label>To date *</label><input id="lt-d2" type="date" onchange="calcLTDur()"><div class="hint">Last day (inclusive)</div></div>
+      </div>
+      <div class="fg"><label>Duration (auto-calculated)</label><input id="lt-dur" readonly><div class="hint">Computed from dates above</div></div>
+    </div>
+    <div class="mft"><span class="mft-hint">* Required fields</span><div style="display:flex;gap:8px;"><button class="btn" onclick="closeM('m-lt')">Cancel</button><button class="btn or" onclick="saveLT()">Save record</button></div></div>
+  </div></div>
+
+  <!-- TOUR MODAL -->
+  <div class="mwrap" id="m-tour"><div class="modal">
+    <div class="mhd"><div class="mhd-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 3.5v-2M10.5 3.5v-2M2 7.5h12" stroke="currentColor" stroke-width="1.4"/></svg></div><h2 id="tm-t">Add tour</h2><button class="mhd-x" onclick="closeM('m-tour')">×</button></div>
+    <div class="msec"><div class="msec-t">Location &amp; dates</div>
+      <div class="fg2"><div class="fg"><label>Station name *</label><input id="ts" placeholder="e.g. Delhi IGI Airport"><div class="hint">Full name of the airport or navigation station</div></div><div class="fg"><label>Region *</label><select id="tr"><option>NR</option><option>SR</option><option>WR</option><option>ER</option><option>NER</option></select><div class="hint">NR=Northern · SR=Southern · WR=Western · ER=Eastern · NER=North-Eastern</div></div></div>
+      <div class="fg2"><div class="fg"><label>Start date *</label><input id="td1" type="date" onchange="calcDur()"><div class="hint">First day of tour</div></div><div class="fg"><label>End date *</label><input id="td2" type="date" onchange="calcDur()"><div class="hint">Last day (inclusive)</div></div></div>
+      <div class="fg"><label>Duration (auto-calculated)</label><input id="tdur" readonly></div>
+    </div>
+    <div class="msec"><div class="msec-t">Equipment &amp; work</div>
+      <div class="fg2">
+        <div class="fg"><label>Equipment type *</label><select id="teq"><option>ILS</option><option>DVOR</option><option>HPDME</option><option>LPDME</option><option>NDB</option><option>VHF</option></select><div class="hint">ILS=Landing · DVOR=VOR · DME=Distance · NDB=Beacon · VHF=Radio</div></div>
+        <div class="fg"><label>Work type *</label><select id="twk"><option>Physical Installation</option><option>Optimization</option><option>Calibration</option></select></div>
+      </div>
+    </div>
+    <div class="msec"><div class="msec-t">Team — tick all employees going on this tour</div>
+      <div id="conflict-alerts"></div>
+      <div class="emp-list" id="emp-chk"></div>
+      <div style="font-size:9px;color:var(--txt3);margin-top:4px;">Red highlight = employee is on leave or training during selected dates</div>
+    </div>
+    <div class="msec"><div class="msec-t">Remarks</div><div class="fg"><input id="tnotes" placeholder="Optional remarks"></div></div>
+    <div class="mft"><span class="mft-hint">* Required fields</span><div style="display:flex;gap:8px;"><button class="btn" onclick="closeM('m-tour')">Cancel</button><button class="btn pr" onclick="saveTour()">Save tour</button></div></div>
+  </div></div>
+
+  <div class="toast" id="toast"><span class="tdot"></span><span id="tmsg"></span></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const EQ=['ILS','DVOR','HPDME','LPDME','NDB','VHF'];
+const WK=['Physical Installation','Optimization','Calibration'];
+const REGIONS=['NR','SR','WR','ER','NER'];
+const REGION_FULL={NR:'Northern Region',SR:'Southern Region',WR:'Western Region',ER:'Eastern Region',NER:'North-Eastern Region'};
+const MOS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DESIGS=['Sr. Assistant','JE','AM','Manager','Sr. Manager','AGM','DGM','Jt. GM','GM'];
+const today=new Date().toISOString().slice(0,10);
+let curTheme='dark';
+
+const EQC_d={ILS:'#79b8ff',DVOR:'#56d364',HPDME:'#e3b341',LPDME:'#bc8cff',NDB:'#ff7b72',VHF:'#2dba4e'};
+const WKC_d={'Physical Installation':'#79b8ff','Optimization':'#56d364','Calibration':'#e3b341'};
+const EQC_l={ILS:'#1e40af',DVOR:'#166534',HPDME:'#92400e',LPDME:'#5b21b6',NDB:'#991b1b',VHF:'#134e4a'};
+const WKC_l={'Physical Installation':'#1e40af','Optimization':'#166534','Calibration':'#92400e'};
+function getEQC(){return curTheme==='dark'?EQC_d:EQC_l;}
+function getWKC(){return curTheme==='dark'?WKC_d:WKC_l;}
+function getCC(){return curTheme==='dark'?{grid:'#21262d',tick:'#6e7681'}:{grid:'#eaeef2',tick:'#8c959f'};}
+
+function setTheme(t){
+  curTheme=t;
+  document.getElementById('root').setAttribute('data-theme',t);
+  document.getElementById('btn-dark').classList.toggle('on',t==='dark');
+  document.getElementById('btn-light').classList.toggle('on',t==='light');
+  const pg=document.querySelector('.pg.on');
+  if(pg){const id=pg.id.replace('pg-','');if(id==='db')renderDB();else if(id==='emp')renderEmp();else if(id==='leave')renderLeave();else if(id==='tours')renderTours();else if(id==='anl')renderAnl();}
+}
+
+let employees=[
+  {id:1,no:'EMP-1001',name:'Amar Kumar',desig:'AM',contact:'+91 98765 43210',email:'r.kumar@aai.aero',pay:75000,status:'Active'},
+  {id:2,no:'EMP-1002',name:'Priya Sharma',desig:'JE',contact:'+91 87654 32109',email:'p.sharma@aai.aero',pay:42000,status:'Active'},
+  {id:3,no:'EMP-1003',name:'Amit Verma',desig:'Sr. Assistant',contact:'+91 76543 21098',email:'a.verma@aai.aero',pay:35000,status:'Active'},
+  {id:4,no:'EMP-1004',name:'Sunita Patel',desig:'Manager',contact:'+91 65432 10987',email:'s.patel@aai.aero',pay:95000,status:'Active'},
+  {id:5,no:'EMP-1005',name:'Deepak Singh',desig:'Sr. Manager',contact:'+91 54321 09876',email:'d.singh@aai.aero',pay:110000,status:'Active'},
+  {id:6,no:'EMP-1006',name:'Meena Reddy',desig:'JE',contact:'+91 43210 98765',email:'m.reddy@aai.aero',pay:40000,status:'Active'},
+];
+
+let tours=[
+  {id:1,station:'Delhi IGI',region:'NR',d1:'2025-01-10',d2:'2025-01-14',eq:'ILS',wk:'Calibration',emps:[1,2],notes:'Annual calibration'},
+  {id:2,station:'Mumbai CSIA',region:'WR',d1:'2025-01-20',d2:'2025-01-22',eq:'DVOR',wk:'Optimization',emps:[3],notes:''},
+  {id:3,station:'Chennai MAA',region:'SR',d1:'2025-02-05',d2:'2025-02-12',eq:'NDB',wk:'Physical Installation',emps:[3,4],notes:'New NDB'},
+  {id:4,station:'Kolkata CCU',region:'ER',d1:'2025-02-18',d2:'2025-02-19',eq:'VHF',wk:'Calibration',emps:[4,5],notes:''},
+  {id:5,station:'Bengaluru BLR',region:'SR',d1:'2025-03-01',d2:'2025-03-04',eq:'HPDME',wk:'Optimization',emps:[1,6],notes:''},
+  {id:6,station:'Hyderabad HYD',region:'SR',d1:'2025-03-12',d2:'2025-03-17',eq:'LPDME',wk:'Physical Installation',emps:[2,5,6],notes:'New DME'},
+  {id:7,station:'Ahmedabad AMD',region:'WR',d1:'2025-04-02',d2:'2025-04-04',eq:'ILS',wk:'Optimization',emps:[1],notes:''},
+  {id:8,station:'Pune PNQ',region:'WR',d1:'2025-04-15',d2:'2025-04-18',eq:'DVOR',wk:'Calibration',emps:[2,3],notes:''},
+  {id:9,station:'Jaipur JAI',region:'NR',d1:'2025-05-10',d2:'2025-05-16',eq:'VHF',wk:'Physical Installation',emps:[4,6],notes:'New VHF'},
+  {id:10,station:'Guwahati GAU',region:'NER',d1:'2025-06-05',d2:'2025-06-07',eq:'NDB',wk:'Calibration',emps:[1,3],notes:''},
+  {id:11,station:'Lucknow LKO',region:'NR',d1:'2025-06-20',d2:'2025-06-28',eq:'ILS',wk:'Physical Installation',emps:[2,4,5],notes:'Full ILS'},
+  {id:12,station:'Bhopal BHO',region:'NR',d1:'2025-07-08',d2:'2025-07-11',eq:'HPDME',wk:'Calibration',emps:[6],notes:''},
+  {id:13,station:'Nagpur NAG',region:'NR',d1:'2026-04-22',d2:'2026-05-03',eq:'DVOR',wk:'Physical Installation',emps:[1,3,6],notes:'Ongoing'},
+  {id:14,station:'Chandigarh IXC',region:'NR',d1:'2026-04-28',d2:'2026-05-02',eq:'ILS',wk:'Optimization',emps:[2,4],notes:'Live run'},
+];
+
+// Leave & Training records
+let leaveTraining=[
+  {id:1,empId:3,type:'Leave',reason:'Earned leave',d1:'2026-04-25',d2:'2026-05-05'},
+  {id:2,empId:5,type:'Training',reason:'Training at Hyderabad',d1:'2026-04-20',d2:'2026-04-30'},
+];
+
+let nEid=7,nTid=15,nLTid=3,eEid=null,eTid=null,eLTid=null,selY='',selM='';
+let ch={};
+
+const dur=(d1,d2)=>Math.max(1,Math.round((new Date(d2)-new Date(d1))/86400000)+1);
+const isLive=t=>today>=t.d1&&today<=t.d2;
+const isRecent=t=>{const d=(new Date(today)-new Date(t.d2))/86400000;return d>=0&&d<=30;};
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const gE=id=>employees.find(e=>e.id===id);
+const gLT=id=>leaveTraining.find(l=>l.id===id);
+const getYrs=()=>[...new Set(tours.map(t=>t.d1.slice(0,4)))].sort();
+const wkC=w=>w==='Physical Installation'?'PI':w==='Optimization'?'OP':'CA';
+const pLbl=(y,m)=>!y?'All time':m?MOS[+m-1]+' '+y:y;
+
+// Check if employee is on leave/training during a date range
+function getConflicts(empId, d1, d2){
+  if(!d1||!d2) return [];
+  return leaveTraining.filter(lt=>lt.empId===empId&&lt.d1<=d2&&lt.d2>=d1);
+}
+function hasConflict(empId,d1,d2){return getConflicts(empId,d1,d2).length>0;}
+
+// LT status
+function ltStatus(lt){
+  if(today>=lt.d1&&today<=lt.d2) return 'active';
+  if(lt.d1>today) return 'upcoming';
+  return 'past';
+}
+
+function updateLTBadges(){
+  const active=leaveTraining.filter(lt=>ltStatus(lt)==='active'||ltStatus(lt)==='upcoming');
+  const n=active.length;
+  document.getElementById('lt-badge').textContent=n;
+  document.getElementById('lt-badge').style.display=n?'':'none';
+  // today's list on dashboard
+  renderLTToday();
+  // topbar
+  const liveOnLeave=leaveTraining.filter(lt=>ltStatus(lt)==='active').length;
+  const ltTop=document.getElementById('lt-top-badge');
+  if(liveOnLeave){ltTop.textContent=liveOnLeave+' on leave/training';ltTop.style.display='';}
+  else ltTop.style.display='none';
+}
+
+function renderLTToday(){
+  const el=document.getElementById('lt-today-list');
+  const active=leaveTraining.filter(lt=>ltStatus(lt)==='active');
+  if(!active.length){el.innerHTML='<div class="lp-empty">No one on leave or training today</div>';return;}
+  el.innerHTML=active.map(lt=>{
+    const emp=gE(lt.empId);
+    if(!emp) return '';
+    return `<div class="lp-row">
+      <div class="lp-av">${ini(emp.name)}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="lp-name">${emp.name}</div>
+        <div class="lp-desig">${emp.desig} · ${lt.reason||lt.type}</div>
+      </div>
+      <div class="lp-dates">
+        <span class="lt-tag ${lt.type==='Leave'?'lt-leave':'lt-train'}">${lt.type}</span><br>
+        <span style="font-size:9px;">${lt.d1} → ${lt.d2}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function nav(p){
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(el=>el.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  const idx={db:0,emp:1,leave:2,tours:3,anl:4}[p];
+  document.querySelectorAll('.ni')[idx].classList.add('on');
+  const tt={db:'Dashboard',emp:'Employees',leave:'Leave & Training',tours:'Equipment tours',anl:'Analytics'};
+  const ss={db:'Overview & live status',emp:'Manage staff records',leave:'Absence & deputation register',tours:'All tour records',anl:'Reports'};
+  document.getElementById('ptitle').textContent=tt[p];
+  document.getElementById('psub').textContent=ss[p];
+  if(p==='db') renderDB();
+  if(p==='emp') renderEmp();
+  if(p==='leave') renderLeave();
+  if(p==='tours') renderTours();
+  if(p==='anl') renderAnl();
+}
+
+function buildPickers(){
+  const yrs=[''].concat(getYrs());
+  document.getElementById('yr-grid').innerHTML=yrs.map(y=>`<button class="yr-btn${y===selY?' on':''}" onclick="pickY('${y}')">${y||'All years'}</button>`).join('');
+  const dis=!selY;
+  document.getElementById('mo-lbl').textContent=dis?'Month — select a year first':'Month — click to select or deselect';
+  document.getElementById('mo-grid').innerHTML=MOS.map((m,i)=>{const v=String(i+1).padStart(2,'0');return `<button class="mo-btn${v===selM?' on':''}${dis?' dis':''}" onclick="pickM('${v}')">${m}</button>`;}).join('');
+}
+function pickY(y){selY=y;if(!y)selM='';buildPickers();renderDB();}
+function pickM(m){if(!selY)return;selM=selM===m?'':m;buildPickers();renderDB();}
+const ftP=(y,m)=>tours.filter(t=>(!y||t.d1.startsWith(y))&&(!m||t.d1.slice(5,7)===m));
+
+function renderDB(){
+  buildPickers();
+  const ft=ftP(selY,selM);
+  const lN=tours.filter(t=>isLive(t)).length;
+  document.getElementById('live-badge').textContent=lN+' live';
+  document.getElementById('top-badge').textContent=ft.length+' tours';
+  document.getElementById('li-badge').textContent=lN+' live';
+  document.getElementById('eq-per').textContent=pLbl(selY,selM);
+  document.getElementById('wk-per').textContent=pLbl(selY,selM);
+  updateLTBadges();
+
+  const actE=employees.filter(e=>e.status==='Active').length;
+  const regs=[...new Set(ft.map(t=>t.region))].length;
+  document.getElementById('db-metrics').innerHTML=`
+    <div class="mc" style="--mc-line:var(--blue);--mc-g:var(--blue-g);--mc-c:var(--blue)"><div class="mc-icon"><svg viewBox="0 0 14 14"><circle cx="7" cy="4.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 13c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><div class="mc-val">${employees.length}</div><div class="mc-lbl">Total employees</div><div class="mc-sub">${actE} active</div></div>
+    <div class="mc" style="--mc-line:var(--green);--mc-g:var(--green-g);--mc-c:var(--green)"><div class="mc-icon"><svg viewBox="0 0 14 14"><rect x="1" y="2.5" width="12" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 2.5v-1.5M9.5 2.5v-1.5M1 6h12" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="mc-val">${ft.length}</div><div class="mc-lbl">Tours shown</div><div class="mc-sub">${pLbl(selY,selM)}</div></div>
+    <div class="mc" style="--mc-line:var(--amber);--mc-g:var(--amber-g);--mc-c:var(--amber)"><div class="mc-icon"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg></div><div class="mc-val">${lN}</div><div class="mc-lbl">Live today</div><div class="mc-sub">Ongoing tours</div></div>
+    <div class="mc" style="--mc-line:var(--orange);--mc-g:var(--orange-g);--mc-c:var(--orange)"><div class="mc-icon"><svg viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 2V1M9.5 2V1M1 5.5h12M4 8.5l1.5 1.5L10 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="mc-val">${leaveTraining.filter(lt=>ltStatus(lt)==='active').length}</div><div class="mc-lbl">On leave/training</div><div class="mc-sub">Today</div></div>
+  `;
+
+  const EQC=getEQC();const cc=getCC();
+  const eqC={};EQ.forEach(e=>eqC[e]=0);ft.forEach(t=>eqC[t.eq]++);
+  document.getElementById('eq-lgd').innerHTML=EQ.map(k=>`<div class="lgd-i"><div class="lgd-sq" style="background:${EQC[k]}"></div>${k} (${eqC[k]})</div>`).join('');
+  if(ch.eq) ch.eq.destroy();
+  ch.eq=new Chart(document.getElementById('eq-chart'),{type:'bar',data:{labels:EQ,datasets:[{data:EQ.map(e=>eqC[e]),backgroundColor:EQ.map(e=>EQC[e]+'33'),borderColor:EQ.map(e=>EQC[e]),borderWidth:1.5,borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,color:cc.tick,font:{size:10}},grid:{color:cc.grid}},x:{ticks:{color:cc.tick,font:{size:10}},grid:{display:false}}}}});
+
+  const WKC=getWKC();const wkCt={};WK.forEach(w=>wkCt[w]=0);ft.forEach(t=>wkCt[t.wk]++);
+  document.getElementById('wk-lgd').innerHTML=WK.map(k=>`<div class="lgd-i"><div class="lgd-sq" style="background:${WKC[k]}"></div>${k.replace('Physical Installation','P.Install')} (${wkCt[k]})</div>`).join('');
+  if(ch.wk) ch.wk.destroy();
+  ch.wk=new Chart(document.getElementById('wk-chart'),{type:'doughnut',data:{labels:WK,datasets:[{data:WK.map(w=>wkCt[w]),backgroundColor:WK.map(w=>WKC[w]+'33'),borderColor:WK.map(w=>WKC[w]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}}}});
+
+  const ll=[...tours].filter(t=>isLive(t)||isRecent(t)).sort((a,b)=>isLive(b)-isLive(a));
+  document.getElementById('live-tbl').innerHTML=ll.map(t=>{
+    const d=dur(t.d1,t.d2),lv=isLive(t);
+    const ec=t.emps.map(id=>{const e=gE(id);return e?`<span class="chip"><span class="av">${ini(e.name)}</span>${e.name}</span>`:''}).join('');
+    return `<tr><td><span class="ldot ${lv?'ldot-on':'ldot-off'}"></span><span style="font-size:10px;font-weight:700;color:${lv?'var(--green)':'var(--txt3)'};">${lv?'LIVE':'RECENT'}</span></td><td style="font-weight:500;color:var(--txt);">${t.station}</td><td style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--txt3);white-space:nowrap;">${t.d1} → ${t.d2}</td><td style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--txt);">${d}d</td><td><span class="eq-tag eq-${t.eq}">${t.eq}</span></td><td><span class="wk-tag wk-${wkC(t.wk)}">${t.wk}</span></td><td style="font-size:11px;">${t.region} <span style="font-size:9px;color:var(--txt3);">(${REGION_FULL[t.region]||''})</span></td><td>${ec}</td></tr>`;
+  }).join('')||'<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--txt3);">No live or recent tours</td></tr>';
+}
+
+function renderEmp(){
+  const q=(document.getElementById('emp-q').value||'').toLowerCase();
+  const d=document.getElementById('emp-d').value;
+  const data=employees.filter(e=>(!q||(e.name.toLowerCase().includes(q)||e.no.toLowerCase().includes(q)||e.desig.toLowerCase().includes(q)))&&(!d||e.desig===d));
+  document.getElementById('emp-tbl').innerHTML=data.map(e=>{
+    const activeLT=leaveTraining.filter(lt=>lt.empId===e.id&&(ltStatus(lt)==='active'||ltStatus(lt)==='upcoming'));
+    const ltBadge=activeLT.length?activeLT.map(lt=>`<span class="lt-tag ${lt.type==='Leave'?'lt-leave':'lt-train'}">${lt.type}</span>`).join(' '):'<span style="font-size:10px;color:var(--green);">✓ Available</span>';
+    return `<tr><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt3);">${e.no}</td><td><div style="display:flex;align-items:center;gap:8px;"><div class="av" style="width:26px;height:26px;font-size:10px;">${ini(e.name)}</div><span style="font-weight:500;color:var(--txt);">${e.name}</span></div></td><td style="font-size:11px;">${e.desig}</td><td style="font-size:11px;">${e.contact}</td><td style="font-size:10px;color:var(--txt3);">${e.email}</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">&#8377;${Number(e.pay).toLocaleString('en-IN')}</td><td><span class="sbb ${e.status==='Active'?'sbb-a':'sbb-i'}">${e.status}</span></td><td>${ltBadge}</td><td><div style="display:flex;gap:5px;"><button class="btn sm" onclick="editEmp(${e.id})">Edit</button><button class="btn sm del" onclick="delEmp(${e.id})">Delete</button></div></td></tr>`;
+  }).join('')||'<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--txt3);">No employees found</td></tr>';
+  document.getElementById('top-badge').textContent=employees.length+' employees';
+}
+
+function renderLeave(){
+  const q=(document.getElementById('lt-q').value||'').toLowerCase();
+  const typ=document.getElementById('lt-type').value;
+  const sts=document.getElementById('lt-status').value;
+  const data=[...leaveTraining].filter(lt=>{
+    const emp=gE(lt.empId);
+    const qm=!q||(emp&&emp.name.toLowerCase().includes(q));
+    const tm=!typ||lt.type===typ;
+    const sm=!sts||ltStatus(lt)===sts;
+    return qm&&tm&&sm;
+  }).sort((a,b)=>new Date(b.d1)-new Date(a.d1));
+
+  document.getElementById('lt-tbl').innerHTML=data.map(lt=>{
+    const emp=gE(lt.empId);if(!emp)return '';
+    const d=dur(lt.d1,lt.d2);
+    const s=ltStatus(lt);
+    const sColor=s==='active'?'var(--green)':s==='upcoming'?'var(--amber)':'var(--txt3)';
+    const sLabel=s==='active'?'Active now':s==='upcoming'?'Upcoming':'Past';
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:8px;"><div class="av" style="width:24px;height:24px;font-size:9px;">${ini(emp.name)}</div><span style="font-weight:500;color:var(--txt);">${emp.name}</span></div></td>
+      <td style="font-size:11px;">${emp.desig}</td>
+      <td><span class="lt-tag ${lt.type==='Leave'?'lt-leave':'lt-train'}">${lt.type}</span></td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;">${lt.d1}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;">${lt.d2}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-weight:600;">${d}d</td>
+      <td style="font-size:11px;color:var(--txt2);">${lt.reason||'—'}</td>
+      <td><span style="font-size:10px;font-weight:600;color:${sColor};">${sLabel}</span></td>
+      <td><div style="display:flex;gap:4px;"><button class="btn sm" onclick="editLT(${lt.id})">Edit</button><button class="btn sm del" onclick="delLT(${lt.id})">Del</button></div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--txt3);">No leave or training records found</td></tr>';
+  document.getElementById('top-badge').textContent=leaveTraining.length+' records';
+}
+
+function openEmpM(id){
+  eEid=id||null;document.getElementById('em-t').textContent=id?'Edit employee':'Add employee';
+  if(!id){['fn','fno','fc','fe','fp'].forEach(x=>document.getElementById(x).value='');document.getElementById('fs').value='Active';}
+  document.getElementById('m-emp').classList.add('open');
+}
+function editEmp(id){const e=employees.find(x=>x.id===id);openEmpM(id);document.getElementById('fn').value=e.name;document.getElementById('fno').value=e.no;document.getElementById('fc').value=e.contact;document.getElementById('fe').value=e.email;document.getElementById('fp').value=e.pay;document.getElementById('fd').value=e.desig;document.getElementById('fs').value=e.status;}
+function saveEmp(){
+  const name=document.getElementById('fn').value.trim(),no=document.getElementById('fno').value.trim();
+  if(!name||!no){toast('Name and employee number required');return;}
+  const emp={id:eEid||nEid++,no,name,desig:document.getElementById('fd').value,contact:document.getElementById('fc').value.trim(),email:document.getElementById('fe').value.trim(),pay:+document.getElementById('fp').value||0,status:document.getElementById('fs').value};
+  if(eEid) employees=employees.map(e=>e.id===eEid?emp:e);else employees.push(emp);
+  closeM('m-emp');renderEmp();updateLTBadges();toast(eEid?'Employee updated':'Employee added');
+}
+function delEmp(id){if(!confirm('Delete this employee?'))return;employees=employees.filter(e=>e.id!==id);leaveTraining=leaveTraining.filter(lt=>lt.empId!==id);renderEmp();updateLTBadges();toast('Employee deleted');}
+
+function openLTM(id){
+  eLTid=id||null;
+  document.getElementById('lt-m-t').textContent=id?'Edit leave/training':'Add leave / training';
+  document.getElementById('lt-emp').innerHTML=employees.map(e=>`<option value="${e.id}">${e.name} (${e.desig})</option>`).join('');
+  if(id){const lt=gLT(id);document.getElementById('lt-emp').value=lt.empId;document.getElementById('lt-typ').value=lt.type;document.getElementById('lt-rsn').value=lt.reason||'';document.getElementById('lt-d1').value=lt.d1;document.getElementById('lt-d2').value=lt.d2;calcLTDur();}
+  else{['lt-d1','lt-d2','lt-rsn'].forEach(x=>document.getElementById(x).value='');document.getElementById('lt-dur').value='';}
+  document.getElementById('m-lt').classList.add('open');
+}
+function editLT(id){openLTM(id);}
+function calcLTDur(){const d1=document.getElementById('lt-d1').value,d2=document.getElementById('lt-d2').value;document.getElementById('lt-dur').value=d1&&d2?dur(d1,d2)+' day'+(dur(d1,d2)>1?'s':''):'—';}
+function saveLT(){
+  const eid=+document.getElementById('lt-emp').value,d1=document.getElementById('lt-d1').value,d2=document.getElementById('lt-d2').value;
+  if(!eid||!d1||!d2){toast('Employee and dates required');return;}
+  const lt={id:eLTid||nLTid++,empId:eid,type:document.getElementById('lt-typ').value,reason:document.getElementById('lt-rsn').value.trim(),d1,d2};
+  if(eLTid) leaveTraining=leaveTraining.map(x=>x.id===eLTid?lt:x);else leaveTraining.push(lt);
+  closeM('m-lt');renderLeave();updateLTBadges();toast(eLTid?'Record updated':'Record added');
+}
+function delLT(id){if(!confirm('Delete this record?'))return;leaveTraining=leaveTraining.filter(lt=>lt.id!==id);renderLeave();updateLTBadges();toast('Record deleted');}
+
+function renderTours(){
+  const rgs=REGIONS;
+  const rs=document.getElementById('f-rg');const cr=rs.value;
+  rs.innerHTML='<option value="">All regions</option>'+rgs.map(r=>`<option${r===cr?' selected':''}>${r}</option>`).join('');
+  const yrs=getYrs();const ys=document.getElementById('f-yr2');const cy=ys.value;
+  ys.innerHTML='<option value="">All years</option>'+yrs.map(y=>`<option${y===cy?' selected':''}>${y}</option>`).join('');
+  const q=(document.getElementById('tour-q').value||'').toLowerCase();
+  const eq=document.getElementById('f-eq').value,wk=document.getElementById('f-wk').value,rg=document.getElementById('f-rg').value,yr=document.getElementById('f-yr2').value,mo=document.getElementById('f-mo2').value;
+  const data=[...tours].filter(t=>(!q||(t.station.toLowerCase().includes(q)||t.region.toLowerCase().includes(q)))&&(!eq||t.eq===eq)&&(!wk||t.wk===wk)&&(!rg||t.region===rg)&&(!yr||t.d1.startsWith(yr))&&(!mo||t.d1.slice(5,7)===mo)).sort((a,b)=>new Date(b.d1)-new Date(a.d1));
+  document.getElementById('tour-tbl').innerHTML=data.map(t=>{
+    const d=dur(t.d1,t.d2),lv=isLive(t);
+    const ec=t.emps.map(id=>{const e=gE(id);return e?`<span class="chip"><span class="av">${ini(e.name)}</span>${e.name}</span>`:''}).join('');
+    // conflict check
+    const conflicts=t.emps.filter(id=>hasConflict(id,t.d1,t.d2)).map(id=>{const e=gE(id);return e?e.name:'';}).filter(Boolean);
+    const cfCell=conflicts.length?`<span style="font-size:10px;font-weight:600;color:var(--red);">⚠ ${conflicts.join(', ')}</span>`:'<span style="font-size:10px;color:var(--green);">✓ OK</span>';
+    return `<tr><td><div style="display:flex;align-items:center;gap:5px;">${lv?'<span class="ldot ldot-on"></span>':''}<span style="font-weight:500;color:var(--txt);">${t.station}</span></div></td><td style="font-size:11px;">${t.region} <span style="font-size:9px;color:var(--txt3);">(${REGION_FULL[t.region]||''})</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">${t.d1}</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">${t.d2}</td><td style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--txt);">${d}d</td><td><span class="eq-tag eq-${t.eq}">${t.eq}</span></td><td><span class="wk-tag wk-${wkC(t.wk)}">${t.wk}</span></td><td>${ec}</td><td>${cfCell}</td><td><div style="display:flex;gap:4px;"><button class="btn sm" onclick="openTourM(${t.id})">Edit</button><button class="btn sm del" onclick="delTour(${t.id})">Del</button></div></td></tr>`;
+  }).join('')||'<tr><td colspan="10" style="text-align:center;padding:20px;color:var(--txt3);">No tours match filters</td></tr>';
+  document.getElementById('top-badge').textContent=data.length+' tours';
+}
+
+function openTourM(id){
+  eTid=id||null;
+  document.getElementById('tm-t').textContent=id?'Edit tour':'Add tour';
+  if(!id){['ts','td1','td2','tnotes'].forEach(x=>document.getElementById(x).value='');document.getElementById('tdur').value='';}
+  else{const t=tours.find(x=>x.id===id);document.getElementById('ts').value=t.station;document.getElementById('tr').value=t.region;document.getElementById('td1').value=t.d1;document.getElementById('td2').value=t.d2;calcDur();document.getElementById('teq').value=t.eq;document.getElementById('twk').value=t.wk;document.getElementById('tnotes').value=t.notes||'';}
+  buildEmpChecklist();
+  if(id){const t=tours.find(x=>x.id===id);t.emps.forEach(eid=>{const cb=document.getElementById('ec-'+eid);if(cb)cb.checked=true;});updateConflictAlerts();}
+  document.getElementById('m-tour').classList.add('open');
+}
+
+function buildEmpChecklist(){
+  const d1=document.getElementById('td1').value,d2=document.getElementById('td2').value;
+  document.getElementById('emp-chk').innerHTML=employees.map(e=>{
+    const cf=hasConflict(e.id,d1,d2);
+    const cfInfo=cf?getConflicts(e.id,d1,d2).map(lt=>`${lt.type}: ${lt.d1}→${lt.d2}`).join(', '):'';
+    return `<label class="emp-row${cf?' conflict':''}">
+      <input type="checkbox" id="ec-${e.id}" value="${e.id}" onchange="updateConflictAlerts()">
+      <div class="av">${ini(e.name)}</div>
+      <div><div class="emp-row-n">${e.name}</div><div class="emp-row-s">${e.no} · ${e.desig}${cf?' · ⚠ '+cfInfo:''}</div></div>
+    </label>`;
+  }).join('');
+}
+
+function updateConflictAlerts(){
+  const d1=document.getElementById('td1').value,d2=document.getElementById('td2').value;
+  const checked=[...document.querySelectorAll('#emp-chk input:checked')].map(cb=>+cb.value);
+  const alerts=checked.filter(id=>hasConflict(id,d1,d2)).map(id=>{
+    const emp=gE(id);const conflicts=getConflicts(id,d1,d2);
+    return `<div class="conflict-alert"><svg viewBox="0 0 16 16"><path d="M8 2L14 13H2L8 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6.5v3M8 11v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><strong>${emp?emp.name:'?'}</strong> is on ${conflicts.map(c=>c.type+' ('+c.d1+'→'+c.d2+')').join(', ')} during this tour period</span></div>`;
+  });
+  document.getElementById('conflict-alerts').innerHTML=alerts.join('');
+}
+
+function calcDur(){const d1=document.getElementById('td1').value,d2=document.getElementById('td2').value;document.getElementById('tdur').value=d1&&d2?dur(d1,d2)+' day'+(dur(d1,d2)>1?'s':''):'—';if(d1&&d2)buildEmpChecklist();}
+function saveTour(){
+  const station=document.getElementById('ts').value.trim(),d1=document.getElementById('td1').value,d2=document.getElementById('td2').value;
+  if(!station||!d1||!d2){toast('Station and dates required');return;}
+  const emps=[...document.querySelectorAll('#emp-chk input:checked')].map(cb=>+cb.value);
+  if(!emps.length){toast('Select at least one employee');return;}
+  const conflicts=emps.filter(id=>hasConflict(id,d1,d2));
+  if(conflicts.length){const names=conflicts.map(id=>{const e=gE(id);return e?e.name:'?'}).join(', ');if(!confirm(`⚠ Warning: ${names} is/are on leave or training during this tour.\n\nProceed anyway?`))return;}
+  const t={id:eTid||nTid++,station,region:document.getElementById('tr').value,d1,d2,eq:document.getElementById('teq').value,wk:document.getElementById('twk').value,emps,notes:document.getElementById('tnotes').value.trim()};
+  if(eTid) tours=tours.map(x=>x.id===eTid?t:x);else tours.push(t);
+  closeM('m-tour');renderTours();toast(eTid?'Tour updated':'Tour added');
+}
+function delTour(id){if(!confirm('Delete this tour?'))return;tours=tours.filter(t=>t.id!==id);renderTours();toast('Tour deleted');}
+function closeM(id){document.getElementById(id).classList.remove('open');eEid=null;eTid=null;eLTid=null;}
+
+function renderAnl(){
+  const yrs=getYrs();const ay=document.getElementById('a-yr');const cy=ay.value;
+  ay.innerHTML='<option value="">All years</option>'+yrs.map(y=>`<option${y===cy?' selected':''}>${y}</option>`).join('');
+  const ae=document.getElementById('a-emp');const ce=ae.value;
+  ae.innerHTML='<option value="">All</option>'+employees.map(e=>`<option value="${e.id}"${e.id==ce?' selected':''}>${e.name}</option>`).join('');
+  const yr=ay.value,mo=document.getElementById('a-mo').value,eid=+ae.value||null,eq=document.getElementById('a-eq').value;
+  const ft=tours.filter(t=>(!yr||t.d1.startsWith(yr))&&(!mo||t.d1.slice(5,7)===mo)&&(!eid||t.emps.includes(eid))&&(!eq||t.eq===eq));
+  const totalD=ft.reduce((a,t)=>a+dur(t.d1,t.d2),0),avgD=ft.length?Math.round(totalD/ft.length):0,stns=[...new Set(ft.map(t=>t.station))].length;
+  document.getElementById('a-metrics').innerHTML=`
+    <div class="mc" style="--mc-line:var(--blue);--mc-g:var(--blue-g);--mc-c:var(--blue)"><div class="mc-icon"><svg viewBox="0 0 14 14"><rect x="1" y="4" width="2" height="9"/><rect x="5" y="2" width="2" height="11"/><rect x="9" y="5" width="2" height="8"/></svg></div><div class="mc-val">${ft.length}</div><div class="mc-lbl">Tours</div><div class="mc-sub">${pLbl(yr,mo)}</div></div>
+    <div class="mc" style="--mc-line:var(--green);--mc-g:var(--green-g);--mc-c:var(--green)"><div class="mc-icon"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="mc-val">${totalD}</div><div class="mc-lbl">Field days</div><div class="mc-sub">Total</div></div>
+    <div class="mc" style="--mc-line:var(--amber);--mc-g:var(--amber-g);--mc-c:var(--amber)"><div class="mc-icon"><svg viewBox="0 0 14 14"><path d="M7 1v6l4 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="mc-val">${avgD}</div><div class="mc-lbl">Avg days</div><div class="mc-sub">Per tour</div></div>
+    <div class="mc" style="--mc-line:var(--purple);--mc-g:var(--purple-g);--mc-c:var(--purple)"><div class="mc-icon"><svg viewBox="0 0 14 14"><path d="M7 1L13 4v6L7 13 1 10V4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="mc-val">${stns}</div><div class="mc-lbl">Stations</div><div class="mc-sub">Unique</div></div>
+  `;
+  const cc=getCC();
+  const mMap={};ft.forEach(t=>{const m=t.d1.slice(0,7);mMap[m]=(mMap[m]||0)+1;});
+  const mK=Object.keys(mMap).sort();
+  if(ch.trend) ch.trend.destroy();
+  ch.trend=new Chart(document.getElementById('trend-chart'),{type:'line',data:{labels:mK,datasets:[{data:mK.map(m=>mMap[m]),borderColor:'#2f81f7',backgroundColor:'rgba(47,129,247,0.07)',fill:true,tension:0.35,pointRadius:4,pointBackgroundColor:curTheme==='dark'?'#0d1117':'#fff',pointBorderColor:'#2f81f7',pointBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,color:cc.tick,font:{size:10}},grid:{color:cc.grid}},x:{ticks:{color:cc.tick,font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false}}}}});
+  const rM={};ft.forEach(t=>rM[t.region]=(rM[t.region]||0)+1);
+  const rL=Object.keys(rM).sort();
+  if(ch.reg) ch.reg.destroy();
+  ch.reg=new Chart(document.getElementById('reg-chart'),{type:'bar',data:{labels:rL.map(r=>r+' ('+REGION_FULL[r]?.replace(' Region','')+')'),datasets:[{data:rL.map(r=>rM[r]),backgroundColor:'rgba(137,87,229,0.2)',borderColor:'#8957e5',borderWidth:1.5,borderRadius:4,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1,color:cc.tick,font:{size:10}},grid:{color:cc.grid}},y:{ticks:{color:cc.tick,font:{size:10}},grid:{display:false}}}}});
+
+  const EQC=getEQC();const WKC=getWKC();
+  const maxV=Math.max(1,...EQ.flatMap(eq=>WK.map(wk=>ft.filter(t=>t.eq===eq&&t.wk===wk).length)));
+  let hm=`<table style="border-collapse:separate;border-spacing:4px;"><thead><tr><th style="padding:5px 9px;font-size:9px;font-weight:700;color:var(--txt3);text-transform:uppercase;"></th>${WK.map(w=>`<th style="padding:5px 11px;font-size:9px;font-weight:700;color:var(--txt3);text-transform:uppercase;text-align:center;">${w.replace('Physical Installation','P.Install')}</th>`).join('')}<th style="padding:5px 9px;font-size:9px;font-weight:700;color:var(--txt3);text-transform:uppercase;text-align:center;">Total</th></tr></thead><tbody>`;
+  EQ.forEach(eq=>{const row=WK.map(wk=>ft.filter(t=>t.eq===eq&&t.wk===wk).length);const total=row.reduce((a,b)=>a+b,0);const cols=['47,129,247','63,185,80','210,153,34'];hm+=`<tr><td style="padding:6px 9px;"><span class="eq-tag eq-${eq}">${eq}</span></td>`;row.forEach((c,wi)=>{const alpha=c?Math.max(0.1,c/maxV)*0.65:0;const bg=c?`rgba(${cols[wi]},${0.08+alpha})`:'transparent';hm+=`<td style="padding:6px 10px;text-align:center;border:1px solid var(--border);border-radius:5px;background:${bg};min-width:60px;"><span style="font-weight:600;font-size:12px;color:${c?'var(--txt)':'var(--txt3)'};">${c||'—'}</span></td>`;});hm+=`<td style="padding:6px 10px;text-align:center;border:1px solid var(--border);border-radius:5px;background:var(--bg3);min-width:50px;font-weight:700;font-size:12px;color:${total?'var(--txt)':'var(--txt3)'};">${total||'—'}</td></tr>`;});
+  hm+='</tbody></table>';
+  document.getElementById('heatmap').innerHTML=hm;
+
+  const maxT=Math.max(1,...employees.map(e=>ft.filter(t=>t.emps.includes(e.id)).length));
+  document.getElementById('emp-anl').innerHTML=employees.map(e=>{
+    const et=ft.filter(t=>t.emps.includes(e.id));
+    const days=et.reduce((a,t)=>a+dur(t.d1,t.d2),0);
+    const eqs=[...new Set(et.map(t=>t.eq))];
+    const wks=[...new Set(et.map(t=>t.wk))];
+    const pct=Math.round((et.length/maxT)*100);
+    const activeLT=leaveTraining.filter(lt=>lt.empId===e.id&&(ltStatus(lt)==='active'));
+    const ltInfo=activeLT.length?`<span class="lt-tag ${activeLT[0].type==='Leave'?'lt-leave':'lt-train'}" style="font-size:9px;">${activeLT[0].type} now</span>`:'';
+    return `<div class="anl-emp-row"><div class="anl-av">${ini(e.name)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;"><span style="font-size:12px;font-weight:600;color:var(--txt);">${e.name}</span><span style="font-size:10px;color:var(--txt3);">${e.desig}</span>${ltInfo}</div><div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px;">${eqs.map(q=>`<span class="eq-tag eq-${q}">${q}</span>`).join('')}${et.length===0?'<span style="font-size:10px;color:var(--txt3);">No tours in this period</span>':''}</div><div class="anl-bar-bg"><div class="anl-bar" style="width:${pct}%"></div></div></div><div style="text-align:right;flex-shrink:0;margin-left:12px;"><div style="font-size:20px;font-weight:700;color:var(--txt);font-family:'JetBrains Mono',monospace;">${et.length}</div><div style="font-size:9px;color:var(--txt3);">tours</div><div style="font-size:10px;color:var(--txt2);font-family:'JetBrains Mono',monospace;">${days}d</div></div></div>`;
+  }).join('');
+}
+
+function xCSV(type){
+  let csv='',fn='';
+  if(type==='emp'){fn='employees.csv';csv='Employee No,Name,Designation,Contact,Email,Basic Pay,Status\n';employees.forEach(e=>{csv+=`${e.no},"${e.name}","${e.desig}","${e.contact}","${e.email}",${e.pay},${e.status}\n`;});}
+  else{fn='tours.csv';csv='Station,Region,Start,End,Duration,Equipment,Work Type,Employees,Notes\n';tours.forEach(t=>{const en=t.emps.map(id=>{const e=gE(id);return e?e.name:''}).join('; ');csv+=`"${t.station}","${t.region} (${REGION_FULL[t.region]||''})","${t.d1}","${t.d2}",${dur(t.d1,t.d2)},${t.eq},"${t.wk}","${en}","${t.notes||''}"\n`;});}
+  const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u);toast('Exported: '+fn);
+}
+function csvUp(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{const lines=ev.target.result.split('\n').filter(l=>l.trim());let added=0;lines.slice(1).forEach(line=>{const p=line.split(',').map(s=>s.replace(/^"|"$/g,'').trim());if(p.length>=7&&p[0]&&p[1]){employees.push({id:nEid++,no:p[0],name:p[1],desig:p[2]||'JE',contact:p[3]||'',email:p[4]||'',pay:+p[5]||0,status:p[6]||'Active'});added++;}});renderEmp();updateLTBadges();toast(added+' employee(s) imported');};
+  r.readAsText(f);e.target.value='';
+}
+function toast(msg){const t=document.getElementById('toast');document.getElementById('tmsg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+renderDB();
+</script>
